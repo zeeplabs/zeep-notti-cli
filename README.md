@@ -80,7 +80,7 @@ With Expo, remove `expo-updates` and add the config plugin to `app.json`. The `r
         "react-native-notti-ota",
         {
           "appId": "<app id>",
-          "baseUrl": "https://app.zeepnotti.app",
+          "baseUrl": "https://app.notti.dev",
           "clientKey": "<client key>",
           "channel": "production",
           "runtimeVersion": "1.4.0",
@@ -158,7 +158,7 @@ notti ota release --platform android --runtime-version 1.4.0 --channel productio
 | `--private-key <path>`      | Signing key. Or `NOTTI_OTA_PRIVATE_KEY`, as a path or as the PEM itself.   |
 | `--api-key <key>`           | App REST key. Or `NOTTI_API_KEY`.                                          |
 | `--app-id <id>`             | App ID. Or `NOTTI_APP_ID`.                                                 |
-| `--base-url <url>`          | Notti server. Default `https://app.zeepnotti.app`; set it for self-hosted. |
+| `--base-url <url>`          | Notti server. Default `https://app.notti.dev`; set it for self-hosted. |
 | `--entry-file <path>`       | JS entry. Bare default `index.js`; Expo resolves its own.                  |
 | `--dry-run`                 | Build and sign without uploading.                                          |
 
