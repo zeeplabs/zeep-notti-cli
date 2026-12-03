@@ -20,7 +20,7 @@ import {
   expoPublicEnvNames,
 } from '../../ota/project.js';
 
-export const DEFAULT_BASE_URL = 'https://app.zeepnotti.app';
+export const DEFAULT_BASE_URL = 'https://app.notti.dev';
 
 export interface ReleaseOptions {
   platform: Platform;
