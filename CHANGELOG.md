@@ -1,5 +1,11 @@
 # Changelog
 
+# [0.2.0](https://github.com/zeeplabs/zeep-notti-cli/compare/v0.1.0...v0.2.0) (2026-12-03)
+
+### Features
+
+* default host to app.notti.dev ([#11](https://github.com/zeeplabs/zeep-notti-cli/issues/11)) ([e802e7b](https://github.com/zeeplabs/zeep-notti-cli/commit/e802e7b09d9aa6aa7c39ce2bcaab4d282135498c))
+
 # 0.1.0 (2026-11-26)
 
 First release (beta).
