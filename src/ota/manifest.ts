@@ -37,8 +37,16 @@ export interface SignedManifest {
   keyId: string;
 }
 
-/** Serializes a format v1 manifest once; these exact bytes are what gets signed. */
-export function serializeManifest(input: ManifestInput): Buffer {
+/**
+ * Checks the values a release is addressed with: the app ID, the channels and the runtime version. The release
+ * command runs it before it builds anything, so a typo fails at once and not after the bundle step; the manifest
+ * serializer runs it again, so no caller can sign a manifest that skipped it.
+ */
+export function validateReleaseTarget(input: {
+  appId: string;
+  channels: string[];
+  runtimeVersion: string;
+}): void {
   if (!UUID_PATTERN.test(input.appId)) {
     throw new CliError('the app ID must be a lowercase UUID');
   }
@@ -55,6 +63,11 @@ export function serializeManifest(input: ManifestInput): Buffer {
   if (input.runtimeVersion.length < 1 || input.runtimeVersion.length > 64) {
     throw new CliError('the runtime version must be 1 to 64 characters');
   }
+}
+
+/** Serializes a format v1 manifest once; these exact bytes are what gets signed. */
+export function serializeManifest(input: ManifestInput): Buffer {
+  validateReleaseTarget(input);
   if (!input.files.some((file) => file.path === input.bundle)) {
     throw new CliError(`the bundle ${input.bundle} is not in the archive`);
   }

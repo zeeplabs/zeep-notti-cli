@@ -566,6 +566,59 @@ describe('notti ota release', () => {
     });
   });
 
+  it.each([
+    [
+      'a channel outside a-z, 0-9 and -',
+      ['--channel', 'Prod_1'],
+      'error: channel "Prod_1" must be 1 to 32 characters of a-z, 0-9 and -',
+    ],
+    [
+      'a runtime version over 64 characters',
+      ['--runtime-version', 'r'.repeat(65)],
+      'error: the runtime version must be 1 to 64 characters',
+    ],
+    [
+      'an app ID that is not a UUID',
+      ['--app-id', 'not-a-uuid'],
+      'error: the app ID must be a lowercase UUID',
+    ],
+  ])(
+    'fails before bundling or any network call on %s',
+    async (_name, args, message) => {
+      await withTempDir(async (dir) => {
+        const s = await setup(dir);
+        const server = mockServer({});
+
+        const { code, output, runnerCalls } = await release(
+          s,
+          server.fetch,
+          args
+        );
+
+        expect(code).toBe(1);
+        expect(output.stderr).toEqual([message]);
+        expect(runnerCalls).toEqual([]);
+        expect(server.calls).toEqual([]);
+      });
+    }
+  );
+
+  it('lowercases an upper-case app ID before checking it', async () => {
+    await withTempDir(async (dir) => {
+      const s = await setup(dir);
+      const server = mockServer({});
+
+      const { code, output } = await release(s, server.fetch, [
+        '--app-id',
+        APP_ID.toUpperCase(),
+        '--dry-run',
+      ]);
+
+      expect(output.stderr).toEqual([]);
+      expect(code).toBe(0);
+    });
+  });
+
   it('builds and signs without uploading on --dry-run', async () => {
     await withTempDir(async (dir) => {
       const s = await setup(dir);
