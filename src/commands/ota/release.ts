@@ -13,7 +13,11 @@ import {
   type ProcessRunner,
   buildBundle,
 } from '../../ota/bundle.js';
-import { loadSigningKey, signManifest } from '../../ota/manifest.js';
+import {
+  loadSigningKey,
+  signManifest,
+  validateReleaseTarget,
+} from '../../ota/manifest.js';
 import {
   describeExpoPublicEnv,
   detectProject,
@@ -60,6 +64,13 @@ export async function releaseCommand(
       'no API key: pass --api-key <key> or set NOTTI_API_KEY (the App REST key)'
     );
   }
+  // Before the signing key and the bundle: building a bundle takes minutes and a typo in these values is only
+  // found when the manifest is serialized, after it.
+  validateReleaseTarget({
+    appId,
+    channels: [opts.channel],
+    runtimeVersion: opts.runtimeVersion,
+  });
 
   const signingKey = await loadSigningKey({
     privateKeyPath: opts.privateKey,
