@@ -9,6 +9,8 @@ Command line for [Notti](https://zeepnotti.app). It publishes **Live updates**: 
 
 > Status: beta (0.x). The command surface may change between minor versions.
 
+Full documentation: [Live updates guide](https://docs.notti.dev/en/guides/live-updates/) and [CLI reference](https://docs.notti.dev/en/guides/live-updates/cli) on docs.notti.dev (also in Portuguese).
+
 The CLI is one of three pieces. It builds, signs and publishes a release from your project, locally or in CI. The native SDK in your app ([`react-native-notti-ota`](https://github.com/zeeplabs/zeep-notti-react-native-ota)) picks the bundle, verifies the signature on the device and rolls back a bad update. The Notti dashboard lists releases and manages the signing keys.
 
 ## Table of contents
