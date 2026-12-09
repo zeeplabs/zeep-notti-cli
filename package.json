@@ -1,6 +1,6 @@
 {
   "name": "notti-cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Notti command line: publish signed Live updates for React Native apps",
   "type": "module",
   "bin": {
